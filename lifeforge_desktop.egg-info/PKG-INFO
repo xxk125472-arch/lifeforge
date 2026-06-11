@@ -1,0 +1,136 @@
+Metadata-Version: 2.4
+Name: lifeforge-desktop
+Version: 0.1.0
+Summary: A local-first PyQt6 productivity suite for documents, notes, planning, focus, and conversion.
+Author: LifeForge contributors
+Requires-Python: >=3.10
+Description-Content-Type: text/markdown
+Requires-Dist: PyQt6==6.7.1
+Requires-Dist: qdarkstyle==3.2.3
+Requires-Dist: QtAwesome==1.3.1
+Provides-Extra: documents
+Requires-Dist: python-docx==1.1.2; extra == "documents"
+Requires-Dist: PyMuPDF==1.24.9; extra == "documents"
+Requires-Dist: Pillow==10.4.0; extra == "documents"
+Requires-Dist: pytesseract==0.3.13; extra == "documents"
+Provides-Extra: conversion
+Requires-Dist: Pillow==10.4.0; extra == "conversion"
+Requires-Dist: img2pdf==0.5.1; extra == "conversion"
+Requires-Dist: docx2pdf==0.1.8; extra == "conversion"
+Provides-Extra: analysis
+Requires-Dist: language-tool-python==2.8.1; extra == "analysis"
+Requires-Dist: pycorrector==1.0.3; extra == "analysis"
+Requires-Dist: sumy==0.11.0; extra == "analysis"
+Requires-Dist: deep-translator==1.11.4; extra == "analysis"
+Provides-Extra: audio
+Requires-Dist: openai-whisper==20231117; extra == "audio"
+Requires-Dist: sounddevice==0.4.7; extra == "audio"
+Requires-Dist: soundfile==0.12.1; extra == "audio"
+Requires-Dist: numpy==1.26.4; extra == "audio"
+Provides-Extra: reports
+Requires-Dist: reportlab==4.2.2; extra == "reports"
+Provides-Extra: full
+Requires-Dist: python-docx==1.1.2; extra == "full"
+Requires-Dist: PyMuPDF==1.24.9; extra == "full"
+Requires-Dist: Pillow==10.4.0; extra == "full"
+Requires-Dist: pytesseract==0.3.13; extra == "full"
+Requires-Dist: img2pdf==0.5.1; extra == "full"
+Requires-Dist: docx2pdf==0.1.8; extra == "full"
+Requires-Dist: language-tool-python==2.8.1; extra == "full"
+Requires-Dist: pycorrector==1.0.3; extra == "full"
+Requires-Dist: sumy==0.11.0; extra == "full"
+Requires-Dist: deep-translator==1.11.4; extra == "full"
+Requires-Dist: openai-whisper==20231117; extra == "full"
+Requires-Dist: sounddevice==0.4.7; extra == "full"
+Requires-Dist: soundfile==0.12.1; extra == "full"
+Requires-Dist: reportlab==4.2.2; extra == "full"
+Requires-Dist: numpy==1.26.4; extra == "full"
+Provides-Extra: dev
+Requires-Dist: pytest==9.0.3; extra == "dev"
+
+# LifeForge
+
+LifeForge is a local-first desktop productivity app built with Python and PyQt6. It combines document reading, OCR hooks, format conversion, rich notes, clipboard history, daily planning, habits, Pomodoro focus, an Eisenhower matrix, translation, transcription hooks, and weekly reports.
+
+The app is designed to start even when heavy native tools are missing. Optional features show actionable errors instead of breaking the whole program.
+
+## Quick Start on Windows
+
+From the repository root:
+
+```powershell
+.\scripts\run.ps1
+```
+
+That creates `.venv`, installs only the base GUI dependencies, and launches the app.
+
+For every optional Python feature:
+
+```powershell
+.\scripts\run.ps1 -Full
+```
+
+If PowerShell blocks scripts on your machine, run:
+
+```powershell
+Set-ExecutionPolicy -Scope CurrentUser RemoteSigned
+```
+
+## Manual Setup
+
+```powershell
+py -3.12 -m venv .venv
+.\.venv\Scripts\python.exe -m pip install --upgrade pip
+.\.venv\Scripts\python.exe -m pip install -r requirements-base.txt
+.\.venv\Scripts\python.exe -m lifeforge
+```
+
+Install `requirements-full.txt` when you want all Python integrations.
+
+## Optional Native Tools
+
+These are not required to open LifeForge:
+
+| Feature | Native tool |
+| --- | --- |
+| OCR for images and scanned PDFs | Tesseract OCR with `eng` and `chi_sim` language data |
+| DOCX to PDF fallback | LibreOffice (`soffice`) |
+| Best Windows DOCX to PDF path | Microsoft Word, used by `docx2pdf` |
+| Whisper transcription | FFmpeg and a working microphone/audio device |
+| LanguageTool grammar checks | Java may be downloaded or required by `language-tool-python` |
+
+Check your current environment:
+
+```powershell
+.\scripts\check-env.ps1
+```
+
+## Operation Guide
+
+Launch the app, then use the left sidebar:
+
+- Documents: open or drop DOCX, PDF, PNG, JPG, or JPEG files; run spelling, summary, translation, recording, and transcription actions.
+- Converter: convert DOCX to PDF, combine images into PDF, preview images, and monitor a folder for batch conversion.
+- Notepad: write rich text notes, search notes, export TXT/DOCX, and reuse text clipboard history.
+- Planner: manage daily tasks, weekly progress, monthly goals, daily habits, and daily reflection notes.
+- Focus: run Pomodoro sessions with optional lockdown mode and organize tasks in an Eisenhower matrix.
+
+Data is stored locally. On Windows the default location is:
+
+```text
+%APPDATA%\LifeForge
+```
+
+Set `LIFEFORGE_HOME` to move data elsewhere, which is useful for testing or portable runs.
+
+## Development
+
+```powershell
+py -3.12 -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -e ".[dev]"
+.\.venv\Scripts\python.exe -m pytest -q
+.\.venv\Scripts\python.exe -m compileall lifeforge
+```
+
+The GitHub Actions workflow runs tests on Python 3.10 and 3.12.
+

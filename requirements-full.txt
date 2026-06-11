@@ -1,0 +1,17 @@
+-r requirements-base.txt
+python-docx==1.1.2
+PyMuPDF==1.24.9
+Pillow==10.4.0
+pytesseract==0.3.13
+img2pdf==0.5.1
+docx2pdf==0.1.8
+language-tool-python==2.8.1
+pycorrector==1.0.3
+sumy==0.11.0
+deep-translator==1.11.4
+openai-whisper==20231117
+sounddevice==0.4.7
+soundfile==0.12.1
+reportlab==4.2.2
+numpy==1.26.4
+
